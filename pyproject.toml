@@ -16,6 +16,7 @@ dependencies = [
     "nonebot-plugin-wordcloud>=0.11.1",
     "nonebot-plugin-chatrecorder>=0.7.0",
     "nonebot-plugin-orm[default]>=0.7.0",
+    "nonebot-plugin-picstatus>=2.3.1",
 ]
 
 [tool.nonebot]
@@ -24,6 +25,7 @@ builtin_plugins = []
 [tool.nonebot.plugins]
 "@local" = []
 nonebot-plugin-wordcloud = ["nonebot_plugin_wordcloud"]
+nonebot-plugin-picstatus = ["nonebot_plugin_picstatus"]
 
 
 [tool.nonebot.adapters]

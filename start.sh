@@ -15,4 +15,8 @@ activate_outer_venv() {
 
 activate_outer_venv
 
+# 清除 IDE 终端注入的 LD_LIBRARY_PATH：其中携带的旧版 GLib 会优先于系统库被
+# Playwright/Chromium 加载，导致 libatspi 报 "undefined symbol: g_once_init_leave_pointer"
+unset LD_LIBRARY_PATH
+
 nb run

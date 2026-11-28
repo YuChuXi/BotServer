@@ -6,11 +6,18 @@ from nonebot.log import logger
 
 nonebot.init()
 
+driver = nonebot.get_driver()
+
+# 主机管理员即机器人超级用户：nonebot_plugin_picstatus 通过 SUPERUSER 权限校验调用者
+from Scripts.Config import config as project_config
+
+driver.config.superusers = {str(qq) for qq in project_config.host_admins}
+
 nonebot.load_plugins('Plugins')
 nonebot.load_plugin('nonebot_plugin_chatrecorder')
+nonebot.load_plugin('nonebot_plugin_picstatus')
 
 app = nonebot.get_asgi()
-driver = nonebot.get_driver()
 driver.register_adapter(Adapter)
 
 
